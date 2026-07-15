@@ -68,6 +68,26 @@ button {
 .tile .letter { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 22px; color: var(--text); line-height: 1; }
 .tile .word { font-size: 10px; font-weight: 700; color: oklch(45% 0.02 70); text-transform: uppercase; letter-spacing: 0.02em; max-width: 100%; padding: 0 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+/* ---- Body Parts diagram ---- */
+
+.body-diagram-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 8px 0 32px;
+}
+
+.body-svg {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
 /* ---- Letter pop-up ---- */
 
 .overlay { position: fixed; inset: 0; background: oklch(20% 0.02 260 / 0.55); display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 50; }

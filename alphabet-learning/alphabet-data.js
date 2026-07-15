@@ -25,6 +25,28 @@
     art: EX.numberArt ? EX.numberArt(n) : undefined,
   }));
 
+  // Body parts — letter = emoji (shown big in modal), word = spoken name
+  // Order must match window.BODY_PARTS_DATA in body-parts.js
+  const bodyParts = [
+    { letter: '💇', word: 'Hair',      emoji: '💇'  },
+    { letter: '🙂', word: 'Head',      emoji: '🙂'  },
+    { letter: '👀', word: 'Eyes',      emoji: '👀'  },
+    { letter: '👂', word: 'Ears',      emoji: '👂'  },
+    { letter: '👃', word: 'Nose',      emoji: '👃'  },
+    { letter: '👄', word: 'Mouth',     emoji: '👄'  },
+    { letter: '🧣', word: 'Neck',      emoji: '🧣'  },
+    { letter: '💪', word: 'Shoulders', emoji: '💪'  },
+    { letter: '🫁', word: 'Chest',     emoji: '🫁'  },
+    { letter: '💪', word: 'Arms',      emoji: '💪'  },
+    { letter: '😋', word: 'Tummy',     emoji: '😋'  },
+    { letter: '☝️', word: 'Fingers',  emoji: '☝️' },
+    { letter: '🤲', word: 'Hands',     emoji: '🤲'  },
+    { letter: '🦵', word: 'Legs',      emoji: '🦵'  },
+    { letter: '🦵', word: 'Knees',     emoji: '🦵'  },
+    { letter: '🦶', word: 'Feet',      emoji: '🦶'  },
+    { letter: '🦶', word: 'Toes',      emoji: '🦶'  },
+  ];
+
   window.ALPHABET_DATA = {
     general: withArt(G([
       ['A', 'Apple', '🍎'], ['B', 'Ball', '⚽'], ['C', 'Cat', '🐱'], ['D', 'Dog', '🐶'], ['E', 'Egg', '🥚'], ['F', 'Fish', '🐟'],
@@ -75,5 +97,6 @@
     ]), EX.colorsShapes),
 
     numbers,
+    bodyParts,
   };
 })();

@@ -8,7 +8,8 @@ const CATEGORY_META = [
   { key: 'vehicles',     label: 'Vehicles',         sub: 'A for Airplane...',           hue: 230 },
   { key: 'colorsShapes', label: 'Colors & Shapes',  sub: 'C for Circle, R for Red...',  hue: 190 },
   { key: 'numbers',      label: 'Numbers 0-30',     sub: 'Count and say each one',      hue: 80 },
-  { key: 'tables',       label: 'Times Tables',     sub: '2× through 20× practice', hue: 260 },
+  { key: 'tables',       label: 'Times Tables',     sub: '2× through 20× practice',     hue: 260 },
+  { key: 'bodyParts',    label: 'Body Parts',       sub: 'Head, Eyes, Arms and more!',  hue: 10 },
 ];
 
 function styleFor(hue) {
@@ -93,6 +94,8 @@ function speakEntry(entry) {
     speakParts([entry.word], 0);
   } else if (state.categoryKey === 'tables') {
     speakParts([`${entry.n} times ${entry.i}`, `${entry.result}`], 500);
+  } else if (state.categoryKey === 'bodyParts') {
+    speakParts([entry.word], 0);
   } else {
     speakParts([entry.letter, entry.word], 650);
   }
@@ -124,6 +127,11 @@ function goBack() {
 function openLetter(index) {
   setState({ activeIndex: index });
   speakEntry(getList()[index]);
+}
+
+function openBodyPart(partId) {
+  const index = (window.BODY_PARTS_DATA || []).findIndex((p) => p.id === partId);
+  if (index >= 0) openLetter(index);
 }
 
 function closeModal() {
@@ -179,7 +187,22 @@ function renderTableSelect() {
     </div>`;
 }
 
+function renderBodyParts() {
+  const meta = activeMeta();
+  const svg = window.buildBodySVG ? window.buildBodySVG() : '<p>Loading...</p>';
+  return `
+    <div class="learn">
+      <div class="learn-header" style="${styleVars(meta.style)}">
+        <button class="pill-btn" data-action="back"><span class="arrow">&#8592;</span> Topics</button>
+        <div class="learn-title">🫀 ${esc(meta.label)}</div>
+        <div class="progress-chip">Tap a part!</div>
+      </div>
+      <div class="body-diagram-wrap">${svg}</div>
+    </div>`;
+}
+
 function renderLearn() {
+  if (state.categoryKey === 'bodyParts') return renderBodyParts();
   const meta = activeMeta();
   const list = getList();
   const tiles = list.map((e, i) => `
@@ -207,9 +230,12 @@ function renderModal() {
   const meta = activeMeta();
   const isNumbers = state.categoryKey === 'numbers';
   const isTables = state.categoryKey === 'tables';
+  const isBody = state.categoryKey === 'bodyParts';
 
   let media;
-  if (!isNumbers && !isTables) {
+  if (isBody) {
+    media = `<div class="big-emoji" style="font-size:80px;line-height:1">${e.emoji}</div>`;
+  } else if (!isNumbers && !isTables) {
     media = `<a class="image-slot" href="${googleImagesUrl(e.word)}" target="_blank" rel="noopener noreferrer" title="See photos of ${esc(e.word)}">
            <div class="big-emoji">${e.art || e.emoji}</div>
            <div class="hint">Tap to see a photo of ${esc(e.word)}</div>
@@ -259,6 +285,7 @@ app.addEventListener('click', (ev) => {
     case 'select-table': return selectTable(Number(el.dataset.n));
     case 'back': return goBack();
     case 'open-letter': return openLetter(Number(el.dataset.index));
+    case 'open-body-part': return openBodyPart(el.dataset.partId);
     case 'close-modal': return closeModal();
     case 'replay': return speakEntry(getList()[state.activeIndex]);
     case 'prev': return stepLetter(-1);
