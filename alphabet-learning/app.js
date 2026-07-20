@@ -12,11 +12,14 @@ const CATEGORY_META = [
   { key: 'bodyParts',    label: 'Body Parts',       sub: 'Head, Eyes, Arms and more!',  hue: 10 },
   { key: 'arabic',       label: 'Arabic (العربية)', sub: 'ا for أسد, ب for بطة...',     hue: 172 },
   { key: 'urdu',         label: 'Urdu (اردو)',      sub: 'ا for انار, ب for بکری...',   hue: 295 },
+  { key: 'hindi',   label: 'Hindi (हिन्दी)',  sub: 'Swar & Vyanjan',          hue: 345 },
+  { key: 'bengali', label: 'Bengali (বাংলা)', sub: 'Sworborno & Bengonborno', hue: 108 },
 ];
 
 const RTL_CATEGORIES = ['arabic', 'urdu'];
-const SCRIPT_CLASS = { arabic: 'script-arabic', urdu: 'script-urdu' };
-const SPEECH_LANG = { arabic: 'ar', urdu: 'ur' };
+const SCRIPT_CLASS = { arabic: 'script-arabic', urdu: 'script-urdu', hindi: 'script-hindi', bengali: 'script-bengali' };
+const SPEECH_LANG = { arabic: 'ar', urdu: 'ur', hindi: 'hi', bengali: 'bn' };
+const GROUPED_CATEGORIES = ['hindi', 'bengali'];
 
 function styleFor(hue) {
   return {
@@ -41,9 +44,10 @@ const esc = (v) => String(v).replace(/[&<>"']/g, (c) => (
 ));
 
 const state = {
-  screen: 'select',      // 'select' | 'tableSelect' | 'learn'
+  screen: 'select',      // 'select' | 'tableSelect' | 'scriptGroupSelect' | 'learn'
   categoryKey: null,
   tableNum: null,
+  scriptGroup: null,     // 'vowels' | 'consonants', for GROUPED_CATEGORIES
   activeIndex: null,     // open pop-up index, or null
 };
 
@@ -55,7 +59,7 @@ function setState(patch) {
 }
 
 function getList() {
-  const { categoryKey, tableNum } = state;
+  const { categoryKey, tableNum, scriptGroup } = state;
   if (categoryKey === 'tables') {
     if (!tableNum) return [];
     return Array.from({ length: 30 }, (_, idx) => {
@@ -64,14 +68,21 @@ function getList() {
       return { letter: `${tableNum} × ${i}`, word: `= ${result}`, emoji: '🧮', n: tableNum, i, result };
     });
   }
+  if (GROUPED_CATEGORIES.includes(categoryKey)) {
+    if (!scriptGroup) return [];
+    return (window.ALPHABET_DATA[categoryKey] || {})[scriptGroup] || [];
+  }
   return categoryKey ? window.ALPHABET_DATA[categoryKey] : [];
 }
 
 function activeMeta() {
   const meta = CATEGORY_META.find((c) => c.key === state.categoryKey) || CATEGORY_META[0];
-  const label = state.categoryKey === 'tables' && state.tableNum
-    ? `${state.tableNum} Times Table`
-    : meta.label;
+  let label = meta.label;
+  if (state.categoryKey === 'tables' && state.tableNum) {
+    label = `${state.tableNum} Times Table`;
+  } else if (GROUPED_CATEGORIES.includes(state.categoryKey) && state.scriptGroup) {
+    label = `${meta.label} — ${state.scriptGroup === 'vowels' ? 'Vowels' : 'Consonants'}`;
+  }
   return { label, style: styleFor(meta.hue) };
 }
 
@@ -114,6 +125,8 @@ function speakEntry(entry) {
 function selectCategory(key) {
   if (key === 'tables') {
     setState({ screen: 'tableSelect', categoryKey: key, tableNum: null, activeIndex: null });
+  } else if (GROUPED_CATEGORIES.includes(key)) {
+    setState({ screen: 'scriptGroupSelect', categoryKey: key, scriptGroup: null, activeIndex: null });
   } else {
     setState({ screen: 'learn', categoryKey: key, activeIndex: null });
   }
@@ -123,12 +136,20 @@ function selectTable(n) {
   setState({ screen: 'learn', tableNum: n, activeIndex: null });
 }
 
+function selectScriptGroup(group) {
+  setState({ screen: 'learn', scriptGroup: group, activeIndex: null });
+}
+
 function goBack() {
   if (window.speechSynthesis) window.speechSynthesis.cancel();
   if (state.screen === 'learn' && state.categoryKey === 'tables') {
     setState({ screen: 'tableSelect', tableNum: null, activeIndex: null });
+  } else if (state.screen === 'learn' && GROUPED_CATEGORIES.includes(state.categoryKey)) {
+    setState({ screen: 'scriptGroupSelect', scriptGroup: null, activeIndex: null });
+  } else if (state.screen === 'scriptGroupSelect') {
+    setState({ screen: 'select', categoryKey: null, scriptGroup: null, activeIndex: null });
   } else {
-    setState({ screen: 'select', categoryKey: null, tableNum: null, activeIndex: null });
+    setState({ screen: 'select', categoryKey: null, tableNum: null, scriptGroup: null, activeIndex: null });
   }
 }
 
@@ -192,6 +213,25 @@ function renderTableSelect() {
         <p>Pick a number from 2 to 20.</p>
       </div>
       <div class="table-grid">${buttons}</div>
+    </div>`;
+}
+
+function renderScriptGroupSelect() {
+  const meta = CATEGORY_META.find((c) => c.key === state.categoryKey) || CATEGORY_META[0];
+  const s = styleFor(meta.hue);
+  return `
+    <div class="screen screen--table-select">
+      <div class="top-row">
+        <button class="pill-btn" data-action="back"><span class="arrow">&#8592;</span> Topics</button>
+      </div>
+      <div class="intro">
+        <h1>${esc(meta.label)}</h1>
+        <p>Vowels or consonants — which do you want to learn?</p>
+      </div>
+      <div class="group-grid">
+        <button class="group-btn" data-action="select-group" data-group="vowels" style="${styleVars(s)}">Vowels</button>
+        <button class="group-btn" data-action="select-group" data-group="consonants" style="${styleVars(s)}">Consonants</button>
+      </div>
     </div>`;
 }
 
@@ -284,6 +324,7 @@ function render() {
   let html;
   if (state.screen === 'select') html = renderSelect();
   else if (state.screen === 'tableSelect') html = renderTableSelect();
+  else if (state.screen === 'scriptGroupSelect') html = renderScriptGroupSelect();
   else html = renderLearn();
   if (state.activeIndex !== null) html += renderModal();
   app.innerHTML = html;
@@ -298,6 +339,7 @@ app.addEventListener('click', (ev) => {
     case 'noop': return;
     case 'select-category': return selectCategory(el.dataset.key);
     case 'select-table': return selectTable(Number(el.dataset.n));
+    case 'select-group': return selectScriptGroup(el.dataset.group);
     case 'back': return goBack();
     case 'open-letter': return openLetter(Number(el.dataset.index));
     case 'open-body-part': return openBodyPart(el.dataset.partId);

@@ -174,3 +174,10 @@ button {
 /* Keep modal nav chrome (prev/next buttons, progress text) LTR regardless of
    the RTL modal-card ancestor — only native letter/word content should flip. */
 .modal-nav { direction: ltr; }
+
+/* ---- Vowels / Consonants group picker (Hindi, Bengali) ---- */
+
+.group-grid { display: flex; gap: 22px; width: 100%; max-width: 480px; flex-wrap: wrap; justify-content: center; }
+.group-btn { flex: 1 1 180px; padding: 32px 20px; border-radius: 24px; background: var(--bg); border: 3px solid var(--border); font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 24px; color: var(--text); text-align: center; transition: transform 0.12s ease; }
+.group-btn:hover { transform: translateY(-3px); }
+.group-btn:active { transform: scale(0.96); }
