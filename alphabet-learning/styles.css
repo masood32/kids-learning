@@ -110,3 +110,63 @@ button {
 
 .image-slot { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
 .image-slot .hint { font-size: 12px; font-weight: 700; color: oklch(45% 0.02 70); }
+
+/* ---- World alphabets: transliteration + RTL scripts ---- */
+
+.letter-grid.script-arabic .tile,
+.letter-grid.script-urdu .tile,
+.letter-grid.script-hindi .tile,
+.letter-grid.script-bengali .tile {
+  aspect-ratio: 0.82;
+  gap: 1px;
+  padding: 4px 2px;
+}
+
+.tile .translit {
+  font-size: 9px;
+  font-weight: 700;
+  color: oklch(48% 0.02 70);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  max-width: 100%;
+  padding: 0 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.85;
+}
+
+.modal-letter-translit {
+  font-size: 14px;
+  font-weight: 700;
+  color: oklch(48% 0.02 70);
+  margin-top: -10px;
+}
+
+.modal-word-translit {
+  font-size: 15px;
+  font-weight: 700;
+  color: oklch(48% 0.02 70);
+  margin-top: -8px;
+}
+
+.letter-grid.script-arabic .tile .letter, .letter-grid.script-arabic .tile .word,
+.modal-card.script-arabic .modal-letter, .modal-card.script-arabic .modal-word {
+  font-family: 'Noto Naskh Arabic', serif;
+}
+
+.letter-grid.script-urdu .tile .letter, .letter-grid.script-urdu .tile .word,
+.modal-card.script-urdu .modal-letter, .modal-card.script-urdu .modal-word {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  line-height: 1.6;
+}
+
+.letter-grid.script-hindi .tile .letter, .letter-grid.script-hindi .tile .word,
+.modal-card.script-hindi .modal-letter, .modal-card.script-hindi .modal-word {
+  font-family: 'Baloo Bhaina 2', sans-serif;
+}
+
+.letter-grid.script-bengali .tile .letter, .letter-grid.script-bengali .tile .word,
+.modal-card.script-bengali .modal-letter, .modal-card.script-bengali .modal-word {
+  font-family: 'Baloo Da 2', sans-serif;
+}

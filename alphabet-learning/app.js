@@ -10,7 +10,13 @@ const CATEGORY_META = [
   { key: 'numbers',      label: 'Numbers 0-30',     sub: 'Count and say each one',      hue: 80 },
   { key: 'tables',       label: 'Times Tables',     sub: '2× through 20× practice',     hue: 260 },
   { key: 'bodyParts',    label: 'Body Parts',       sub: 'Head, Eyes, Arms and more!',  hue: 10 },
+  { key: 'arabic',       label: 'Arabic (العربية)', sub: 'ا for أسد, ب for بطة...',     hue: 172 },
+  { key: 'urdu',         label: 'Urdu (اردو)',      sub: 'ا for انار, ب for بکری...',   hue: 295 },
 ];
+
+const RTL_CATEGORIES = ['arabic', 'urdu'];
+const SCRIPT_CLASS = { arabic: 'script-arabic', urdu: 'script-urdu' };
+const SPEECH_LANG = { arabic: 'ar', urdu: 'ur' };
 
 function styleFor(hue) {
   return {
@@ -71,7 +77,7 @@ function activeMeta() {
 
 /* ---- Speech ---- */
 
-function speakParts(parts, pauseMs) {
+function speakParts(parts, pauseMs, lang) {
   if (!window.speechSynthesis) return;
   const synth = window.speechSynthesis;
   synth.cancel();
@@ -80,6 +86,7 @@ function speakParts(parts, pauseMs) {
     const utter = new SpeechSynthesisUtterance(parts[i]);
     utter.rate = 0.8;
     utter.pitch = 1.15;
+    if (lang) utter.lang = lang;
     if (i < parts.length - 1) {
       utter.onend = () => setTimeout(() => speakAt(i + 1), pauseMs);
     }
@@ -90,14 +97,15 @@ function speakParts(parts, pauseMs) {
 
 function speakEntry(entry) {
   if (!entry) return;
+  const lang = SPEECH_LANG[state.categoryKey];
   if (state.categoryKey === 'numbers') {
-    speakParts([entry.word], 0);
+    speakParts([entry.word], 0, lang);
   } else if (state.categoryKey === 'tables') {
-    speakParts([`${entry.n} times ${entry.i}`, `${entry.result}`], 500);
+    speakParts([`${entry.n} times ${entry.i}`, `${entry.result}`], 500, lang);
   } else if (state.categoryKey === 'bodyParts') {
-    speakParts([entry.word], 0);
+    speakParts([entry.word], 0, lang);
   } else {
-    speakParts([entry.letter, entry.word], 650);
+    speakParts([entry.letter, entry.word], 650, lang);
   }
 }
 
@@ -205,11 +213,14 @@ function renderLearn() {
   if (state.categoryKey === 'bodyParts') return renderBodyParts();
   const meta = activeMeta();
   const list = getList();
+  const scriptCls = SCRIPT_CLASS[state.categoryKey] || '';
+  const rtl = RTL_CATEGORIES.includes(state.categoryKey);
   const tiles = list.map((e, i) => `
     <button class="tile" data-action="open-letter" data-index="${i}" style="${styleVars(meta.style)}">
       <div class="emoji">${e.art || e.emoji}</div>
       <div class="letter">${esc(e.letter)}</div>
       <div class="word">${esc(e.word)}</div>
+      ${e.wordTranslit ? `<div class="translit">${esc(e.wordTranslit)}</div>` : ''}
     </button>`).join('');
   const progress = list.length ? `${(state.activeIndex ?? 0) + 1} of ${list.length}` : '';
   return `
@@ -219,7 +230,7 @@ function renderLearn() {
         <div class="learn-title">${esc(meta.label)}</div>
         <div class="progress-chip">${progress}</div>
       </div>
-      <div class="letter-grid">${tiles}</div>
+      <div class="letter-grid ${scriptCls}"${rtl ? ' dir="rtl"' : ''}>${tiles}</div>
     </div>`;
 }
 
@@ -231,6 +242,8 @@ function renderModal() {
   const isNumbers = state.categoryKey === 'numbers';
   const isTables = state.categoryKey === 'tables';
   const isBody = state.categoryKey === 'bodyParts';
+  const scriptCls = SCRIPT_CLASS[state.categoryKey] || '';
+  const rtl = RTL_CATEGORIES.includes(state.categoryKey);
 
   let media;
   if (isBody) {
@@ -250,11 +263,13 @@ function renderModal() {
 
   return `
     <div class="overlay" data-action="close-modal">
-      <div class="modal-card" data-action="noop" style="${styleVars(meta.style)}">
+      <div class="modal-card ${scriptCls}" data-action="noop"${rtl ? ' dir="rtl"' : ''} style="${styleVars(meta.style)}">
         <button class="modal-close" data-action="close-modal" aria-label="Close">&times;</button>
         <div class="modal-letter">${esc(e.letter)}</div>
+        ${e.letterName ? `<div class="modal-letter-translit">${esc(e.letterName)}</div>` : ''}
         <div class="modal-media">${media}</div>
         <div class="modal-word">${esc(e.word)}</div>
+        ${e.wordTranslit ? `<div class="modal-word-translit">${esc(e.wordTranslit)}</div>` : ''}
         <button class="play-btn" data-action="replay">Play sound</button>
         <div class="modal-nav">
           <button class="nav-btn" data-action="prev" aria-label="Previous">&#8592;</button>
