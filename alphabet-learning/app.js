@@ -18,7 +18,7 @@ const CATEGORY_META = [
 
 const RTL_CATEGORIES = ['arabic', 'urdu'];
 const SCRIPT_CLASS = { arabic: 'script-arabic', urdu: 'script-urdu', hindi: 'script-hindi', bengali: 'script-bengali' };
-const SPEECH_LANG = { arabic: 'ar', urdu: 'ur', hindi: 'hi', bengali: 'bn' };
+const SPEECH_LANG = { arabic: 'ar', urdu: 'ur', hindi: 'hi-IN', bengali: 'bn-BD' };
 const GROUPED_CATEGORIES = ['hindi', 'bengali'];
 
 function styleFor(hue) {
