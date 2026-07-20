@@ -170,3 +170,7 @@ button {
 .modal-card.script-bengali .modal-letter, .modal-card.script-bengali .modal-word {
   font-family: 'Baloo Da 2', sans-serif;
 }
+
+/* Keep modal nav chrome (prev/next buttons, progress text) LTR regardless of
+   the RTL modal-card ancestor — only native letter/word content should flip. */
+.modal-nav { direction: ltr; }
