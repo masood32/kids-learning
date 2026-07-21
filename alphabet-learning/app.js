@@ -289,13 +289,14 @@ function renderModal() {
   const isNumbers = state.categoryKey === 'numbers';
   const isTables = state.categoryKey === 'tables';
   const isBody = state.categoryKey === 'bodyParts';
+  const isSafety = state.categoryKey === 'safetyRules';
   const scriptCls = SCRIPT_CLASS[state.categoryKey] || '';
   const rtl = RTL_CATEGORIES.includes(state.categoryKey);
 
   let media;
   if (isBody) {
     media = `<div class="big-emoji" style="font-size:80px;line-height:1">${e.emoji}</div>`;
-  } else if (!isNumbers && !isTables) {
+  } else if (!isNumbers && !isTables && !isSafety) {
     media = `<a class="image-slot" href="${googleImagesUrl(e.word)}" target="_blank" rel="noopener noreferrer" title="See photos of ${esc(e.word)}">
            <div class="big-emoji">${e.art || e.emoji}</div>
            <div class="hint">Tap to see a photo of ${esc(e.word)}</div>
