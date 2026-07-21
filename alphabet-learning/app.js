@@ -14,6 +14,11 @@ const CATEGORY_META = [
   { key: 'urdu',         label: 'Urdu (اردو)',      sub: 'ا for انار, ب for بکری...',   hue: 295 },
   { key: 'hindi',   label: 'Hindi (हिन्दी)',  sub: 'Swar & Vyanjan',          hue: 345 },
   { key: 'bengali', label: 'Bengali (বাংলা)', sub: 'Sworborno & Bengonborno', hue: 108 },
+  { key: 'fiveSenses',     label: 'Five Senses',    sub: 'See, Hear, Smell, Taste, Touch', hue: 65 },
+  { key: 'weather',        label: 'Weather',         sub: 'Sunny, Rainy, Cloudy...',        hue: 210 },
+  { key: 'dayNight',       label: 'Day & Night',     sub: 'Sun or Moon?',                   hue: 156 },
+  { key: 'animalHabitats', label: 'Animal Habitats', sub: 'Who lives where?',               hue: 124 },
+  { key: 'safetyRules',    label: 'Safety Rules',    sub: 'Stay safe out and about',         hue: 245 },
 ];
 
 const RTL_CATEGORIES = ['arabic', 'urdu'];
