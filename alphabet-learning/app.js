@@ -120,6 +120,8 @@ function speakEntry(entry) {
     speakParts([`${entry.n} times ${entry.i}`, `${entry.result}`], 500, lang);
   } else if (state.categoryKey === 'bodyParts') {
     speakParts([entry.word], 0, lang);
+  } else if (entry.tip) {
+    speakParts([entry.word, entry.tip], 500, lang);
   } else {
     speakParts([entry.letter, entry.word], 650, lang);
   }
@@ -315,6 +317,7 @@ function renderModal() {
         <div class="modal-media">${media}</div>
         <div class="modal-word">${esc(e.word)}</div>
         ${e.wordTranslit ? `<div class="modal-word-translit">${esc(e.wordTranslit)}</div>` : ''}
+        ${e.tip ? `<div class="modal-tip">${esc(e.tip)}</div>` : ''}
         <button class="play-btn" data-action="replay">Play sound</button>
         <div class="modal-nav">
           <button class="nav-btn" data-action="prev" aria-label="Previous">&#8592;</button>

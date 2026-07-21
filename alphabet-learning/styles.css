@@ -181,3 +181,14 @@ button {
 .group-btn { flex: 1 1 180px; padding: 32px 20px; border-radius: 24px; background: var(--bg); border: 3px solid var(--border); font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 24px; color: var(--text); text-align: center; transition: transform 0.12s ease; }
 .group-btn:hover { transform: translateY(-3px); }
 .group-btn:active { transform: scale(0.96); }
+
+/* ---- Safety Rules: full-sentence tip in the modal ---- */
+
+.modal-tip {
+  font-size: 14px;
+  font-weight: 600;
+  color: oklch(40% 0.02 70);
+  text-align: center;
+  line-height: 1.4;
+  max-width: 300px;
+}
