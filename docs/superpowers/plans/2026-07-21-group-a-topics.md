@@ -108,7 +108,7 @@
 - Consumes: `window.ALPHABET_DATA.safetyRules[*].tip` (from Task 1).
 - Produces: nothing further tasks depend on — this is the last task in this plan.
 
-- [ ] **Step 1: Show the tip in the modal**
+- [x] **Step 1: Show the tip in the modal**
 
 In `alphabet-learning/app.js`, in `renderModal`, add a conditional line after the existing `modal-word`/`wordTranslit` lines (find the line `<div class="modal-word">${esc(e.word)}</div>` followed by the `${e.wordTranslit ? ... : ''}` line, and add after it):
 
@@ -116,7 +116,7 @@ In `alphabet-learning/app.js`, in `renderModal`, add a conditional line after th
         ${e.tip ? `<div class="modal-tip">${esc(e.tip)}</div>` : ''}
 ```
 
-- [ ] **Step 2: Speak the tip instead of the letter, when present**
+- [x] **Step 2: Speak the tip instead of the letter, when present**
 
 In `alphabet-learning/app.js`, in `speakEntry`, add a branch before the final generic `else`:
 
@@ -140,7 +140,7 @@ function speakEntry(entry) {
 
 (This branch is keyed on `entry.tip` existing, not on `categoryKey === 'safetyRules'` — simpler, and correct since `tip` is exclusive to `safetyRules` per the Global Constraints.)
 
-- [ ] **Step 3: Add the `.modal-tip` style**
+- [x] **Step 3: Add the `.modal-tip` style**
 
 In `alphabet-learning/styles.css`, append:
 
@@ -157,7 +157,7 @@ In `alphabet-learning/styles.css`, append:
 }
 ```
 
-- [ ] **Step 4: Verify in the browser**
+- [x] **Step 4: Verify in the browser**
 
 Using the Playwright MCP tools:
 1. Navigate to Safety Rules, open the "Stop" tile's modal — confirm the modal shows "Stop" as the word, and below it the full sentence "Stop and look both ways before you cross the street." wrapped across lines (not clipped or overflowing the modal card, which is `max-width: 420px`).
@@ -166,14 +166,13 @@ Using the Playwright MCP tools:
 4. Regression-check: open a modal from a category with no `tip` field (e.g. "Weather" or "Animal Habitats") and confirm no empty `<div class="modal-tip">` appears, and the modal looks the same as any other non-tip category (e.g. "Five Senses").
 5. `browser_take_screenshot` the Safety Rules "Stop" modal — confirm the tip text wraps cleanly and isn't cut off.
 
-- [ ] **Step 5: Commit**
-
-```bash
-git add alphabet-learning/app.js alphabet-learning/styles.css
-git commit -m "Show and speak the full safety tip sentence in the Safety Rules modal"
-```
+- [x] **Step 5: Commit** — `8f3c1a0`
 
 ---
+
+## Status
+
+**This plan is fully implemented, reviewed (final whole-branch review: With fixes — the two Important findings were the doc rows above, now corrected, and the Safety Rules media-link fix, applied as a follow-up commit), and ready to merge to `master`.**
 
 ## Self-Review Notes
 

@@ -1,6 +1,6 @@
 # World Alphabets: Arabic, Urdu, Hindi, Bengali — Design Spec
 
-Status: draft, awaiting user review of word lists
+Status: shipped — merged to master 2026-07-20 (see `docs/superpowers/plans/2026-07-20-world-alphabets.md` for implementation status)
 Date: 2026-07-20
 
 ## Goal
@@ -221,7 +221,7 @@ and where regional/school convention varies most.
 | छ | Chha | छाता | Chhata | ☂️ | |
 | ज | Ja | जहाज | Jahaz | 🚢 | |
 | झ | Jha | झंडा | Jhanda | 🚩 | |
-| ञ | Nya | पंचायत? → वाङ्मय-type rare | Gyaan (in ज्ञ) | 🧠 | (contains) — never word-initial; used to represent nasal in ज्ञ |
+| ञ | Nya | ज्ञान | Gyaan | 🧠 | (contains) — never word-initial; represents the nasal in the ज्ञ conjunct |
 | ट | Ta | टमाटर | Tamatar | 🍅 | |
 | ठ | Tha | ठेला | Thela | 🛒 | |
 | ड | Da | डमरू | Damru | 🪘 | |
@@ -245,10 +245,6 @@ and where regional/school convention varies most.
 | ष | Sha (retroflex) | षटकोण | Shatkon | 🔷 | "hexagon", advanced word but genuinely ष-initial |
 | स | Sa | सूरज | Suraj | ☀️ | |
 | ह | Ha | हाथी | Hathi | 🐘 | |
-
-*(Note: the ञ row above is weak — I don't have a confident, natural
-ञ-containing kid word. This one needs your input more than any other
-entry.)*
 
 ### Bengali — Sworborno / Vowels (11)
 
@@ -279,7 +275,7 @@ entry.)*
 | ছ | Chho | ছাতা | Chhata | ☂️ | |
 | জ | Jo | জাহাজ | Jahaj | 🚢 | |
 | ঝ | Jho | ঝুড়ি | Jhuri | 🧺 | |
-| ঞ | Nyo | — | — | — | (contains) — no confident example, lowest confidence entry |
+| ঞ | Nyo | জ্ঞান | Gyan | 🧠 | (contains) — never word-initial; represents the nasal in the জ্ঞ conjunct |
 | ট | To | টমেটো | Tomato | 🍅 | loanword |
 | ঠ | Tho | ঠোঙা | Thonga | 🛍️ | paper bag |
 | ড | Do | ডিম | Dim | 🥚 | |
@@ -305,13 +301,14 @@ entry.)*
 
 ## Confidence flag
 
-I'm least confident in: Hindi `ञ` row, Bengali `ঞ` row (both blank/weak —
-genuinely hard to find natural kid words for these two sounds in either
-language), Bengali `ঊ` (ঊর্মি), and the handful of Urdu `(contains)` rows.
-Everything else follows very standard, widely-used primer associations
-(Alif-Anaar, Alif-Asad, अ-अनार, অ-তে অজগর etc.) that should be familiar to
-anyone who grew up with these alphabet books. Please correct anything that
-doesn't match what you'd want to teach.
+I'm least confident in: Hindi `ञ` (resolved to ज्ञान/Gyaan) and Bengali `ঞ`
+(resolved to জ্ঞান/Gyan) — both sounds genuinely have no word-initial
+example in either language, so both are shown via the ज्ञ/জ্ঞ conjunct that
+carries the sound instead — Bengali `ঊ` (ঊর্মি), and the handful of Urdu
+`(contains)` rows. Everything else follows very standard, widely-used primer
+associations (Alif-Anaar, Alif-Asad, अ-अनार, অ-তে অজগর etc.) that should be
+familiar to anyone who grew up with these alphabet books. Please correct
+anything that doesn't match what you'd want to teach.
 
 ## Out of scope for v1
 
